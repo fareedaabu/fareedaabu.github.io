@@ -1,28 +1,26 @@
 ---
-title: Publications
-icon: fas fa-book
-order: 2
-permalink: /publications/
+title: Projects
+icon: fab fa-github
+order: 2.5
+permalink: /projects/
 ---
 
-Publications and preprints from my [ORCID record](https://orcid.org/0009-0002-2633-5311), listed newest first.
+Software for computational biology and protein interaction screening.
 
-<div id="orcid-publications" data-orcid="0009-0002-2633-5311">
-  <ul>
-    <li>
-      <a href="https://doi.org/10.1101/2025.07.18.665531">From Attraction to Repulsion: Omicron-Driven Rewiring of Nanobody Interfaces on the SARS-CoV-2 RBD</a>
-      <p>2025 · Preprint</p>
-    </li>
-  </ul>
+<div class="project-grid">
+  <article class="project-card">
+    <div class="project-eyebrow">Featured software <span class="project-status">Early release</span></div>
+    <h3><a href="https://github.com/fareedaabu/latentPPI">latentPPI</a></h3>
+    <p class="project-subtitle">Efficient whole-proteome screening</p>
+    <p>Predict AlphaFold 3 confidence metrics from its internal pair representations to shortlist protein pairs for full structure prediction.</p>
+    <p class="project-detail">A configurable workflow for screening, resuming runs, and ranking candidates on a compute cluster.</p>
+    <div class="project-tags"><span>AlphaFold 3</span><span>Protein interactions</span><span>Machine learning</span></div>
+    <div class="project-links">
+      <a href="https://github.com/fareedaabu/latentPPI">GitHub</a>
+      <a href="https://github.com/fareedaabu/latentPPI#readme">Documentation</a>
+      <a href="https://github.com/fareedaabu/latentPPI/tree/main/examples/toy_screen">Example screen</a>
+    </div>
+  </article>
 </div>
 
-<p id="orcid-status" class="text-muted" role="status" aria-live="polite"></p>
-<noscript>For the latest publications, visit my <a href="https://orcid.org/0009-0002-2633-5311">ORCID record</a>.</noscript>
-
-<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>
-
-<!-- ## Talks & posters
-
-See [Conferences & Talks]({{ '/#conferences' | relative_url }}) for recent presentations. -->
-
-<!-- Add links to slides or posters when available. -->
+<p class="all-projects"><a href="https://github.com/fareedaabu?tab=repositories">View all repositories on GitHub</a></p>

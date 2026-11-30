@@ -1,47 +1,41 @@
-/* Keep the theme control working independently of the theme's CDN dependencies. */
+/* Support both Chirpy theme APIs, including cached assets from older builds. */
 (() => {
   const button = document.getElementById('mode-toggle');
   if (!button) return;
   const root = document.documentElement;
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const validMode = (mode) => mode === 'light' || mode === 'dark';
-
+  let preference;
   try {
-    const saved = sessionStorage.getItem('mode');
-    if (validMode(saved)) root.setAttribute('data-mode', saved);
-  } catch {
-    // Switching still works when browser storage is disabled.
-  }
+    preference = localStorage.getItem('theme') || sessionStorage.getItem('mode');
+  } catch { /* The control also works without browser storage. */ }
 
-  function updateLabel() {
-    const mode = root.getAttribute('data-mode');
-    const dark = validMode(mode) ? mode === 'dark' : systemTheme.matches;
-    const label = `Switch to ${dark ? 'light' : 'dark'} mode`;
+  function apply(mode) {
+    root.setAttribute('data-mode', mode); // Chirpy 7.4
+    root.setAttribute('data-bs-theme', mode); // Chirpy 7.6
+    const label = `Switch to ${mode === 'dark' ? 'light' : 'dark'} mode`;
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
-    return dark;
+    button.setAttribute('aria-pressed', String(mode === 'dark'));
   }
 
-  // Handle this control before the bundled handler, preventing a double toggle
-  // when the theme bundle also loads successfully.
+  apply(validMode(preference) ? preference : systemTheme.matches ? 'dark' : 'light');
+  // Capture before the theme's bundled click handler to avoid toggling twice.
   document.addEventListener('click', (event) => {
     if (!button.contains(event.target)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const mode = updateLabel() ? 'light' : 'dark';
-    root.setAttribute('data-mode', mode);
+    preference = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
     try {
-      sessionStorage.setItem('mode', mode);
-    } catch {
-      // The current page can still change theme without persisting the choice.
-    }
-    updateLabel();
+      localStorage.setItem('theme', preference);
+      sessionStorage.setItem('mode', preference);
+    } catch { /* Keep the current page usable if storage is disabled. */ }
+    apply(preference);
     window.postMessage({ id: 'theme-mode' }, '*');
+    window.postMessage({ id: 'theme-updated' }, '*');
   }, true);
 
-  systemTheme.addEventListener('change', updateLabel);
-  window.addEventListener('message', (event) => {
-    if (event.source === window && event.data?.id === 'theme-mode') updateLabel();
+  systemTheme.addEventListener('change', () => {
+    if (!validMode(preference)) apply(systemTheme.matches ? 'dark' : 'light');
   });
-  updateLabel();
 })();

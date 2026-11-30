@@ -108,3 +108,59 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Research portfolio: shared typography and links in both themes. */
+.section-links, .project-links, .publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+}
+.section-links { margin-bottom: 1.5rem; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.project-card {
+  padding: 1.5rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 0.75rem;
+  background: var(--card-bg);
+}
+.project-card:only-child { grid-column: 1 / -1; }
+.project-card h3 { margin: 0.8rem 0 0.35rem; font-size: 1.6rem; }
+.project-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--text-muted-color);
+  font-size: 0.875rem;
+}
+.project-subtitle { font-weight: 600; }
+.project-detail, .publication-meta { color: var(--text-muted-color); }
+.project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0; }
+.project-tags span, .project-status, .publication-type {
+  border: 1px solid var(--main-border-color);
+  border-radius: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.875rem;
+}
+.project-links, .publication-links { font-size: 0.95rem; font-weight: 600; }
+.all-projects { margin-top: 1.25rem; }
+.publication-entry { padding: 1.5rem 0; border-bottom: 1px solid var(--main-border-color); }
+.publication-entry:first-child { padding-top: 0; }
+.publication-entry:last-child { border-bottom: 0; }
+.content .publication-title { margin: 0 0 0.65rem; font-size: 1.2rem; line-height: 1.5; }
+.publication-authors { margin-bottom: 0.5rem; line-height: 1.65; }
+.publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+#orcid-status { font-size: 0.875rem; }
+.project-card a:focus-visible, .publication-entry a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card { padding: 1.25rem; }
+}
