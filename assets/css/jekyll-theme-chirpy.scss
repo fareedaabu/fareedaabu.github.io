@@ -129,6 +129,28 @@ html { scroll-behavior: smooth; }
 }
 .project-card:only-child { grid-column: 1 / -1; }
 .project-card h3 { margin: 0.8rem 0 0.35rem; font-size: 1.6rem; }
+.project-card .project-logo-heading { line-height: 0; }
+.project-card .project-logo-heading a,
+.project-card .project-logo-heading .preview-img {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+.project-card .project-logo {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 0.35rem;
+}
 .project-eyebrow {
   display: flex;
   flex-wrap: wrap;
