@@ -15,7 +15,8 @@ permalink: /publications/
     {% for paper in site.data.publications %}
     <article class="publication-entry" data-doi="{{ paper.doi }}">
       <h3 class="publication-title"><a href="https://doi.org/{{ paper.doi }}">{{ paper.title }}</a></h3>
-      <p class="publication-authors">{% for author in paper.authors %}{% if author contains 'Abu-Juam' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      <p class="publication-authors">{% for author in paper.authors %}{% if author contains 'Abu-Juam' %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if paper.equal_contributors contains author %}<sup>*</sup>{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      {% if paper.equal_contributors.size > 0 %}<p class="publication-contribution text-muted">*Equal contribution.</p>{% endif %}
       <p class="publication-meta">{{ paper.venue }} · {{ paper.year }} <span class="publication-type">{{ paper.type }}</span></p>
       <div class="publication-links"><a href="https://doi.org/{{ paper.doi }}">Paper</a></div>
     </article>

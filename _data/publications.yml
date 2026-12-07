@@ -1,5 +1,20 @@
 # Saved bibliography remains visible when ORCID is unavailable.
 # Author order verified against the Gur Laboratory publication list.
+- title: "Tubulin Tails Tether Tau to Microtubules as Its Repeats Detach and Rebind"
+  doi: "10.64898/2026.11.28.769903"
+  year: 2026
+  venue: bioRxiv
+  type: Preprint
+  authors:
+    - R. Metin Akkaya
+    - M. Golcuk
+    - F. E. Abu-Juam
+    - A. Yildiz
+    - M. Gur
+  equal_contributors:
+    - R. Metin Akkaya
+    - M. Golcuk
+    - F. E. Abu-Juam
 - title: "From Attraction to Repulsion: Omicron-Driven Rewiring of Nanobody Interfaces on the SARS-CoV-2 RBD"
   doi: "10.1101/2025.07.18.665531"
   year: 2025

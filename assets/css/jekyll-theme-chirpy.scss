@@ -176,6 +176,7 @@ html { scroll-behavior: smooth; }
 .publication-entry:last-child { border-bottom: 0; }
 .content .publication-title { margin: 0 0 0.65rem; font-size: 1.2rem; line-height: 1.5; }
 .publication-authors { margin-bottom: 0.5rem; line-height: 1.65; }
+.publication-contribution { margin-bottom: 0.5rem; font-size: 0.875rem; }
 .publication-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 #orcid-status { font-size: 0.875rem; }
 .project-card a:focus-visible, .publication-entry a:focus-visible {
